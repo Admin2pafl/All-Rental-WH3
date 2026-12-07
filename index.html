@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workbook 3008-3</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+    #sheet-viewer {
+      flex: 1;
+      width: 100%;
+      border: none;
+    }
+    .tab-bar {
+      display: flex;
+      background-color: #e0e0e0;
+      border-top: 1px solid #999;
+      padding: 4px 8px 0;
+      gap: 4px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      padding: 6px 14px;
+      font-size: 13px;
+      background-color: #d0d0d0;
+      border: 1px solid #999;
+      border-bottom: none;
+      border-radius: 4px 4px 0 0;
+      cursor: pointer;
+      color: #333;
+      white-space: nowrap;
+    }
+    .tab-btn:hover {
+      background-color: #f0f0f0;
+    }
+    .tab-btn.active {
+      background-color: #ffffff;
+      font-weight: bold;
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+
+  <iframe id="sheet-viewer" src="3008-3_files/sheet001.htm" title="Excel Sheet"></iframe>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="openSheet('3008-3_files/sheet001.htm', this)">Data Input</button>
+    <button class="tab-btn" onclick="openSheet('3008-3_files/sheet002.htm', this)">Sum Mov</button>
+    <button class="tab-btn" onclick="openSheet('3008-3_files/sheet003.htm', this)">Grand Sum</button>
+    <button class="tab-btn" onclick="openSheet('3008-3_files/sheet004.htm', this)">END STOCK</button>
+  </div>
+
+  <script>
+    function openSheet(sheetUrl, btnElement) {
+      document.getElementById('sheet-viewer').src = sheetUrl;
+
+      const tabs = document.querySelectorAll('.tab-btn');
+      tabs.forEach(tab => tab.classList.remove('active'));
+      btnElement.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
